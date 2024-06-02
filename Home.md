@@ -42,3 +42,5 @@ Example:
 1. [SKSE](https://www.nexusmods.com/skyrimspecialedition/mods/30379)
 2. [Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444)
 3. [Custom Console](https://www.nexusmods.com/skyrimspecialedition/mods/113094)
+## Updating inventory counts
+The amount of each item added to the container may be changed at any point by running the `sia uc <num>` command, where num is the new number. Note that only values from 1 to 100 are valid.

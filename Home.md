@@ -1,39 +1,44 @@
-# Requirements
-1. [SKSE](https://www.nexusmods.com/skyrimspecialedition/mods/30379)
-2. [Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444)
-3. [Custom Console](https://www.nexusmods.com/skyrimspecialedition/mods/113094)
+# Description
+Simple Item Adder is an SKSE plugin that enables simple searching and retrieval of objects for Skyrim SE v1.6.1130+.
+# Usage & Requirements
+## Searching
+There is no custom UI for this, as everything is handled through the console. Searches are conducted by writing the following console command: `sia lu <name> <type>`. Name is the name (or sub-name) of the form you want to find. Type is the type of the form you want to query. The following types are supported:
 
-Install like a normal mod.
-# Usage
-This mod introduces 2 new commands - `sia lup` and `sia tf`, short for `SimpleItemAdder LookupItem` and `SimpleItemAdder ToggleFilter`. The first command is used to look up items, and the second one can toggle filters for easier searching.
-## LookupItem
-The syntax is `sia lup <name> <category>`. Name is the name, or substring, of the item you want to query. You can instead type is "" to search all items in that category (like this: `sia lup "" <category>). 
-
-Categories:
-- weap (weapon)
-- armo (armor)
-- book (book)
-- ingr (ingredient)
-- misc (miscellaneous)
-- alci (consumables)
+- WEAP
+For weapons.
+- ARMO
+For armors.
+- BOOK
+For books.
+- MISC
+For misc objects.
+- INGR
+For ingredients.
+- ALCI
+For consumables, like potions, poisons, and foods.
 
 Examples:
-- `sia lup steel weap` (finds all steel weapons)
-- `sia lup "steel sword" weap` (finds all steel sword weapons)
-- `sia lup "" ingr` (finds all ingredients)
-## ToggleFilter
-The syntax is `sia tf <filter>`. Filter is the name of the filter you want to toggle. Filters can be toggled on or off at any point. If you ever want to reset all filters, you can do so by using `sia tf reset`.
+- `sia lu "iron" "weap"`              -> Finds all playable weapons with "iron" in the name.
+- `sia lu "steel plate h" "Armo"` -> Finds all playable armor with "Steel Plate H" in the name.
+- `sia lu "" "INGR"`                    -> Finds ALL ingredients.
+##Filters
+Filters are a neat way to narrow down results further. Filters are only applied BEFORE a search.  The syntax is `sia tf <filter>`. Filter is the name of the filter you want to toggle. If you ever want to reset all filters, you can do so by using sia tf reset.
 
 Current filters:
 - Weapons & Armor
  - Unique (does not allow multiples of the same enchant to show up)
  - Enchanted (does not allow enchanted items to show up)
- - OnlyEnchanted (Only allows enchanted items to show up)
+OnlyEnchanted (Only allows enchanted items to show up)
 - Books
- - OnlySpellTomes (Only allows spell tomes to show up)
+OnlySpellTomes (Only allows spell tomes to show up)
 - Consumables
  - OnlyPoisons (Only allows poisons to show up)
  - OnlyPotions (Only allows potions to show up)
  - OnlyFood (only allows food to show up)
 
-Example: `sia tf OnlyEnchanted` -> `sia tf Unique` -> `sia lup "Boots" "Armo"` returns all enchanted boots.
+Example: 
+`sia tf OnlyEnchanted` -> `sia tf Unique` -> `sia lup "Boots" "Armo"` -> Finds all enchanted boots.
+## Requirements
+1. [SKSE](https://www.nexusmods.com/skyrimspecialedition/mods/30379)
+2. [Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444)
+3. [Custom Console](https://www.nexusmods.com/skyrimspecialedition/mods/113094)
